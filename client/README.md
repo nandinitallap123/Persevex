@@ -1,16 +1,109 @@
-# React + Vite
+# Artisan's Corner 🧶
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## A Multi-Vendor Handmade Products Marketplace
 
-Currently, two official plugins are available:
+Artisan's Corner is a MERN stack web application that connects talented artisans with customers who love handmade products.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The platform allows vendors to showcase and sell handmade products while buyers can explore products, add items to their cart, place orders, and share reviews.
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Day 1 – Project Setup
+- React frontend initialized using Vite
+- Node.js and Express backend setup
+- Initial API endpoint created
+- GitHub repository initialized
 
-## Expanding the ESLint configuration
+### Day 2 – Professional Homepage
+- Responsive navigation bar
+- Hero section with marketplace introduction
+- Handmade product cards
+- Featured artisan section
+- About section
+- Professional footer
+- Warm, handmade-inspired color theme
+- Responsive CSS styling
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tech Stack
+
+### Frontend
+- React.js
+- Vite
+- HTML
+- CSS
+- JavaScript
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MongoDB
+- Mongoose
+
+### Tools & Services
+- Git & GitHub
+- VS Code
+- Stripe
+- Cloudinary
+
+## 📁 Project Structure
+
+```text
+Persevex/
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── App.jsx
+│       ├── App.css
+│       ├── index.css
+│       └── main.jsx
+├── server/
+│   └── index.js
+├── .gitignore
+└── README.md
+```
+
+## ▶️ How to Run the Project
+
+### Frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the local URL displayed in the terminal, usually:
+
+http://localhost:5173
+
+### Backend
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+Backend API:
+
+http://localhost:5000
+
+## 🎯 Project Objective
+
+To build a complete online marketplace that empowers local artisans to sell handmade products and provides customers with a convenient shopping experience.
+
+## 📌 Project Progress
+
+| Day | Task | Status |
+|---|---|---|
+| Day 1 | Project Setup | Completed |
+| Day 2 | Professional Homepage UI | Completed |
+| Day 3 | Reusable React Components | Upcoming |
+
+## 👩‍💻 Internship Project
+
+Developed as part of the Persevex internship project.
+
+More features will be added progressively as development continues.
