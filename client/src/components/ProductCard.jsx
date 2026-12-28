@@ -1,20 +1,33 @@
-
 function ProductCard({ product }) {
   return (
-    <div className="product-card">
-      <img
-        src={product.image}
-        alt={product.name}
-      />
+    <div
+      className="product-card"
+      style={{ "--card-color": product.color || "#F5E6D3" }}
+    >
+      <div className="product-image">
+        <img src={product.image} alt={product.name} />
+
+        <span className="product-badge">
+          Handmade
+        </span>
+      </div>
 
       <div className="product-info">
+        <span className="product-category">
+          {product.category}
+        </span>
+
         <h3>{product.name}</h3>
 
         <p>{product.description}</p>
 
-        <h4>₹{product.price}</h4>
+        <div className="product-bottom">
+          <h4>₹{product.price}</h4>
 
-        <button>Add to Cart</button>
+          <button className="cart-button">
+            Add to Cart +
+          </button>
+        </div>
       </div>
     </div>
   );
