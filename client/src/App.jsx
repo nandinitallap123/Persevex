@@ -8,8 +8,9 @@ function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
-  // Fetch products from backend
   useEffect(() => {
     getProducts()
       .then((response) => {
@@ -24,9 +25,28 @@ function App() {
       });
   }, []);
 
+  // Get all unique categories
+  const categories = [
+    "All",
+    ...new Set(products.map((product) => product.category)),
+  ];
+
+  // Filter products using search and category
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      product.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
   return (
     <div className="app">
-      {/* Navigation Bar */}
+      {/* Navigation */}
       <nav className="navbar">
         <h2>Artisan's Corner</h2>
 
@@ -38,7 +58,7 @@ function App() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="hero" id="home">
         <h1>Discover Handmade Treasures</h1>
 
@@ -52,33 +72,70 @@ function App() {
         </a>
       </section>
 
-      {/* Products Section */}
+      {/* Products */}
       <section className="products-section" id="products">
-        <h2>Featured Products</h2>
+        <h2>Our Handmade Collection</h2>
 
         <p className="section-description">
-          Discover beautiful creations made by skilled hands.
+          Find something special made by talented artisans.
         </p>
 
-        {loading && (
-          <p className="loading-message">
-            Loading products...
-          </p>
+        {/* Search Bar */}
+        <div className="search-container">
+          <input
+            type="text"
+            placeholder="Search handmade products..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+
+          <span className="search-icon">🔍</span>
+        </div>
+
+        {/* Category Filters */}
+        <div className="category-filters">
+          {categories.map((category) => (
+            <button
+              key={category}
+              className={
+                selectedCategory === category
+                  ? "category-button active"
+                  : "category-button"
+              }
+              onClick={() => setSelectedCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        <p className="product-count">
+          Showing {filteredProducts.length} of {products.length} products
+        </p>
+
+        {loading && <p>Loading products...</p>}
+
+        {error && <p className="error-message">{error}</p>}
+
+        {!loading && !error && filteredProducts.length === 0 && (
+          <div className="no-products">
+            <h3>Oops! No products found 🛍️</h3>
+            <p>Try another search or category.</p>
+
+            <button
+              onClick={() => {
+                setSearch("");
+                setSelectedCategory("All");
+              }}
+            >
+              Clear Filters
+            </button>
+          </div>
         )}
 
-        {error && (
-          <p className="error-message">
-            {error}
-          </p>
-        )}
-
-        {!loading && !error && products.length === 0 && (
-          <p>No products available.</p>
-        )}
-
-        {!loading && !error && products.length > 0 && (
+        {!loading && !error && filteredProducts.length > 0 && (
           <div className="product-grid">
-            {products.map((product) => (
+            {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -88,24 +145,23 @@ function App() {
         )}
       </section>
 
-      {/* Artisans Section */}
+      {/* Artisans */}
       <section className="artisans-section" id="artisans">
         <h2>Meet Our Artisans</h2>
 
         <p>
-          We support talented creators and help them
-          share their handmade products with the world.
+          We support talented creators and help them share
+          their handmade products with the world.
         </p>
       </section>
 
-      {/* About Section */}
+      {/* About */}
       <section className="about-section" id="about">
         <h2>About Artisan's Corner</h2>
 
         <p>
-          Artisan's Corner is a marketplace that connects
-          handmade product creators with customers who
-          appreciate creativity and craftsmanship.
+          Artisan's Corner connects handmade product creators
+          with customers who appreciate creativity and craftsmanship.
         </p>
       </section>
 
