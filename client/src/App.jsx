@@ -13,7 +13,14 @@ function App() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => {
+  const savedCart = localStorage.getItem("artisanCart");
+
+  return savedCart ? JSON.parse(savedCart) : [];
+});
+useEffect(() => {
+  localStorage.setItem("artisanCart", JSON.stringify(cart));
+}, [cart]);
 
   // Fetch products from backend
   useEffect(() => {

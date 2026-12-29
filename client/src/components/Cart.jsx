@@ -73,12 +73,26 @@ function Cart({ cart, setCart }) {
             ))}
           </div>
 
-          <div className="cart-total">
-            <h3>Total: ₹{total.toFixed(2)}</h3>
-            <button className="checkout-button">
-              Proceed to Checkout
-            </button>
-          </div>
+         <div className="cart-total">
+  <h3>Total: ₹{total.toFixed(2)}</h3>
+
+  <button
+    className="checkout-button"
+    onClick={() => alert("Checkout will be available soon!")}
+  >
+    Proceed to Checkout
+  </button>
+
+  <button
+    className="clear-cart-button"
+    onClick={() => {
+      setCart([]);
+      localStorage.removeItem("artisanCart");
+    }}
+  >
+    Clear Cart
+  </button>
+</div>
         </>
       )}
     </section>
