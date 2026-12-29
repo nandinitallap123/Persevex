@@ -1,34 +1,53 @@
-function ProductCard({ product }) {
+
+function ProductCard({ product, addToCart }) {
   return (
-    <div
-      className="product-card"
-      style={{ "--card-color": product.color || "#F5E6D3" }}
-    >
-      <div className="product-image">
-        <img src={product.image} alt={product.name} />
+    <div className="product-card">
+
+      {/* Product Image */}
+      <div className="product-image-container">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="product-image"
+        />
+      </div>
+
+      {/* Product Details */}
+      <div className="product-info">
 
         <span className="product-badge">
           Handmade
         </span>
-      </div>
 
-      <div className="product-info">
-        <span className="product-category">
-          {product.category}
-        </span>
+        <h3 className="product-name">
+          {product.name}
+        </h3>
 
-        <h3>{product.name}</h3>
+        <p className="product-description">
+          {product.description}
+        </p>
 
-        <p>{product.description}</p>
+        <p className="product-category">
+          Category: {product.category}
+        </p>
 
         <div className="product-bottom">
-          <h4>₹{product.price}</h4>
 
-          <button className="cart-button">
-            Add to Cart +
+          <span className="product-price">
+            ₹{product.price}
+          </span>
+
+          <button
+            className="add-cart-button"
+            onClick={() => addToCart(product)}
+          >
+            🛒 Add to Cart
           </button>
+
         </div>
+
       </div>
+
     </div>
   );
 }
